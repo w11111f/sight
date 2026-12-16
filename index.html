@@ -363,6 +363,12 @@ sup {font-size: .7em; line-height: 0}
 .zoom {display: block; cursor: zoom-in}
 .zoom img {width: 100%; height: auto}
 .section {padding-block: clamp(66px,6vw,96px)}
+.abstract-section {padding-block: clamp(32px,4vw,56px); border-top: 1px solid var(--line)}
+.abstract-section .wrap {max-width: 1340px}
+.abstract-section h2 {font-size: clamp(1.5rem,2.5vw,1.85rem); line-height: 1.2; letter-spacing: -.02em}
+.abstract-text {margin-top: 14px; color: #455369; line-height: 1.65}
+.abstract-text p {margin: 0}
+.abstract-text p + p {margin-top: .8em}
 .alternate {background: var(--alternate)}
 .section-head {max-width: 1000px; margin: 0 auto 40px}
 .section-head h2 {font-size: clamp(2rem,4vw,2.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em}
@@ -390,11 +396,12 @@ footer p {margin: 0}
 @media(max-width:840px) { .nav-links {gap:16px} }
 @media(max-width:768px) {
   .nav-links {display: flex; gap: clamp(10px,3vw,20px); font-size: .86rem}
-  .nav-links a:is([href="#overview"],[href="#intent"],[href="#method"]) {display: none}
+  .nav-links a:is([href="#overview"],[href="#abstract"],[href="#method"]) {display: none}
   .hero {padding-block:46px 32px}
   .bib-bar {padding: 10px 14px}
   .bib-card pre {padding: 14px; font-size: .82rem}
   .section {padding-block:64px}
+  .abstract-section {padding-block:32px}
   .method-cards {grid-template-columns: 1fr}
   .section-head {margin-bottom: 36px}
   .authors {font-size:1.09rem}
@@ -444,7 +451,7 @@ footer p {margin: 0}
   <header class="topbar">
     <div class="wrap nav-inner">
       <a class="brand" href="#overview" aria-label="Sight home"><img data-embed-src="assets/sight-icon.webp" alt="" width="32" height="32">Sight</a>
-      <nav class="nav-links" aria-label="Project navigation"><a href="#overview">Overview</a><a href="#intent">Execution intent</a><a href="#demos">Demos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+      <nav class="nav-links" aria-label="Project navigation"><a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#demos">Demos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
     </div>
   </header>
   <main id="main">
@@ -474,10 +481,16 @@ footer p {margin: 0}
       </div>
     </section>
 
-    <section id="intent" class="section method" aria-labelledby="intent-title"><div class="wrap">
-      <header class="section-head"><p class="section-badge">Execution Intent</p><h2 id="intent-title">Which arm? Which object?</h2><p>A scene with two arms and several objects admits more than one feasible grasp. Sight uses the instruction to specify which arm should act on which object.</p></header>
-      <figure class="method-figure"><a class="zoom" data-embed-href="assets/paper/teaser.webp" aria-label="Enlarge the execution intent diagram"><img data-embed-src="assets/paper/teaser.webp" loading="lazy" width="2034" height="1000" alt="The shared arm–target assignment in Sight, with attention maps and execution examples comparing the baseline policy and Sight."></a><figcaption>On the two-bottle lift, the examples from the paper show how π₀.₅ and Sight distribute attention and execute the grasp.</figcaption></figure>
-    </div></section>
+    <section id="abstract" class="section abstract-section" aria-labelledby="abstract-title">
+      <div class="wrap">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="abstract-text">
+          <p>Task-specific post-training equips robotic policies with complex manipulation skills, yet executing a feasible motion does not ensure acting on the instructed object with the instructed arm. In dual-arm, multi-object scenes, familiar scene–action associations can compete with language and lead to unintended execution choices. We introduce Sight, a post-training framework that grounds execution intent through a common arm–target assignment.</p>
+          <p>Embodied Collaborative Representation expresses the task, executing arm, and distinguishable target in the language condition used by both the policy and the offline region predictor. Interaction-Centric Spatial Anchoring translates this assignment into target-and-end-effector region priors and assignment-conditioned attention supervision: the head and active wrist provide supervision for single-arm operations, and all three views for simultaneous dual-arm operations. Sight retains complete RGB inputs and the original deployment interface.</p>
+          <p>Integrated into π<sub>0.5</sub>, it improves mean success on four RoboTwin 2.0 tasks by 13.75 percentage points (34.0% relative). With two additional distractor bottles, success increases from 8% to 16%. On the Tianji M6 robot, rounded mean success across arm specification, target selection, and joint assignment increases from 47% to 83%. Under the same explicit language, Sight exceeds ECR-only post-training by 11.50 points in simulation. Applied to OpenVLA-OFT, Sight raises mean success from 11.25% to 21.50%, a gain of 10.25 points.</p>
+        </div>
+      </div>
+    </section>
 
     <section id="demos" class="section alternate" aria-labelledby="demo-title"><div class="wrap">
       <header class="section-head"><h2 id="demo-title">Interactive Demos</h2><p>Choose an arm and a target to play the recorded grasp. Switch between head and wrist cameras, or jump straight to the grasp and lift.</p></header>
@@ -636,7 +649,6 @@ footer p {margin: 0}
   </main>
   <footer><div class="wrap"><p>Sight — Anchoring Execution Intent in Robotic Policies</p></div></footer>
   <dialog id="viewer" aria-label="Enlarged paper figure"><button type="button" class="close" aria-label="Close figure">×</button><img alt=""></dialog>
-
 
 
 
