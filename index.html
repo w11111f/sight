@@ -396,7 +396,7 @@ footer p {margin: 0}
 @media(max-width:840px) { .nav-links {gap:16px} }
 @media(max-width:768px) {
   .nav-links {display: flex; gap: clamp(10px,3vw,20px); font-size: .86rem}
-  .nav-links a:is([href="#overview"],[href="#abstract"],[href="#method"]) {display: none}
+  .nav-links a:is([href="#overview"],[href="#intent"],[href="#method"]) {display: none}
   .hero {padding-block:46px 32px}
   .bib-bar {padding: 10px 14px}
   .bib-card pre {padding: 14px; font-size: .82rem}
@@ -451,7 +451,7 @@ footer p {margin: 0}
   <header class="topbar">
     <div class="wrap nav-inner">
       <a class="brand" href="#overview" aria-label="Sight home"><img data-embed-src="assets/sight-icon.webp" alt="" width="32" height="32">Sight</a>
-      <nav class="nav-links" aria-label="Project navigation"><a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#demos">Demos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+      <nav class="nav-links" aria-label="Project navigation"><a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#intent">Execution intent</a><a href="#demos">Demos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
     </div>
   </header>
   <main id="main">
@@ -491,6 +491,11 @@ footer p {margin: 0}
         </div>
       </div>
     </section>
+
+    <section id="intent" class="section method" aria-labelledby="intent-title"><div class="wrap">
+      <header class="section-head"><p class="section-badge">Execution Intent</p><h2 id="intent-title">Which arm? Which object?</h2><p>A scene with two arms and several objects admits more than one feasible grasp. Sight uses the instruction to specify which arm should act on which object.</p></header>
+      <figure class="method-figure"><a class="zoom" data-embed-href="assets/paper/teaser.webp" aria-label="Enlarge the execution intent diagram"><img data-embed-src="assets/paper/teaser.webp" loading="lazy" width="2034" height="1000" alt="The shared arm–target assignment in Sight, with attention maps and execution examples comparing the baseline policy and Sight."></a><figcaption>On the two-bottle lift, the examples from the paper show how π₀.₅ and Sight distribute attention and execute the grasp.</figcaption></figure>
+    </div></section>
 
     <section id="demos" class="section alternate" aria-labelledby="demo-title"><div class="wrap">
       <header class="section-head"><h2 id="demo-title">Interactive Demos</h2><p>Choose an arm and a target to play the recorded grasp. Switch between head and wrist cameras, or jump straight to the grasp and lift.</p></header>
@@ -649,6 +654,7 @@ footer p {margin: 0}
   </main>
   <footer><div class="wrap"><p>Sight — Anchoring Execution Intent in Robotic Policies</p></div></footer>
   <dialog id="viewer" aria-label="Enlarged paper figure"><button type="button" class="close" aria-label="Close figure">×</button><img alt=""></dialog>
+
 
 
 
